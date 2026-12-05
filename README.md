@@ -130,3 +130,32 @@ Select an option:
 ```
 
 The menu will allow users to access the main application features without needing to interact directly with the program's internal functions.
+
+### Week 6: Command-Line Interface
+
+**Objective:** Develop a repeating command-line menu that allows users to interact with the inventory and sales application.
+
+**Implementation:**
+
+Created `src/main.py` to serve as the application's main entry point. The program loads the sample product records from `data/products.json` and stores them in a dictionary organized by SKU.
+
+Implemented the following functions:
+
+- `display_menu()`: Displays the application's available menu options.
+- `add_product_prompt()`: Collects product information and adds a product using the existing validation logic.
+- `find_product()`: Searches for a product using its SKU.
+- `find_product_prompt()`: Displays the information for a selected product.
+- `restock_product()`: Increases inventory after validating the restock quantity.
+- `record_sale_prompt()`: Records a sale and displays the transaction subtotal.
+- `view_inventory()`: Displays the current inventory.
+- `main()`: Controls the repeating menu and handles user selections.
+
+**Testing:**
+
+Tested the application by finding an existing product, restocking inventory, recording a sale, viewing the updated inventory, and quitting the program. All tests completed successfully without application errors.
+
+The Ceramic Mug test began with 24 units, increased to 29 after a restock of 5 units, and decreased to 26 after a sale of 3 units. The sale subtotal was $25.50.
+
+**Current limitation:** Inventory changes are currently held in memory during program execution. Permanent saving and loading will be implemented in a future milestone.
+
+**Progress:** Week 6 completed successfully. The application now supports basic inventory and sales operations through a repeating command-line menu.
