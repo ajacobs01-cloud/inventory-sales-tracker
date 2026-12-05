@@ -42,3 +42,91 @@ Duplicate SKUs are rejected so that products cannot accidentally overwrite exist
 | Oversell attempt | Sale rejected and inventory unchanged |
 
 **Testing Notes:** Record the actual results after running `tests/test_validation.py`.
+
+## Week 5 - Workflow Decomposition
+
+During Week 5, I broke the main application features into smaller workflows. This will make the program easier to develop, test, and maintain.
+
+### 1. Add Product Workflow
+
+```text
+Ask the user for the product SKU, name, category, price, and quantity.
+Remove unnecessary spaces and convert the SKU to uppercase.
+Check that all required fields contain valid information.
+Check whether the SKU already exists.
+If the SKU already exists, reject the request.
+Otherwise, create the product and add it to the inventory.
+Display a confirmation message.
+```
+
+### 2. Restock Workflow
+
+```text
+Ask the user for a product SKU.
+Search for the product in the inventory.
+If the product does not exist, display an error.
+Ask how many units should be added.
+Check that the quantity is a positive whole number.
+If the quantity is valid, increase the inventory.
+Record the restock transaction.
+Display the updated quantity.
+```
+
+### 3. Record Sale Workflow
+
+```text
+Ask the user for the product SKU.
+Search for the product.
+If the product does not exist, reject the sale.
+Ask how many units the customer wants to purchase.
+Check that the quantity is positive.
+Check that enough inventory is available.
+If inventory is insufficient, reject the sale.
+Otherwise, calculate the subtotal.
+Decrease the product quantity.
+Save the sale in the sales history.
+Display the sales receipt.
+```
+
+### 4. Inventory Report Workflow
+
+```text
+Retrieve all products from the inventory.
+Display each product's SKU, name, category, price, and quantity.
+Compare each product's quantity to its low-stock threshold.
+Identify products that need restocking.
+Display the inventory information in a readable format.
+```
+
+### Implementation and Testing Order
+
+I plan to develop the application in the following order:
+
+1. Product lookup and product management.
+2. Restocking and inventory updates.
+3. Sales transactions and receipt calculations.
+4. Menu navigation and user input.
+5. Inventory and low-stock reports.
+6. Sales history and additional reporting.
+7. Data storage and loading.
+
+Each feature will be tested individually before being integrated into the larger application.
+
+### Menu Mock-up
+
+```text
+================================
+    INVENTORY AND SALES TRACKER
+================================
+
+1. Product Management
+2. Transactions
+3. Reports
+4. Save Data
+5. Load Data
+6. Quit
+
+Select an option:
+```
+
+The menu will allow users to access the main application features without needing to interact directly with the program's internal functions.
