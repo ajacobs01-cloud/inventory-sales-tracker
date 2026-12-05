@@ -42,3 +42,120 @@ Duplicate SKUs are rejected so that products cannot accidentally overwrite exist
 | Oversell attempt | Sale rejected and inventory unchanged |
 
 **Testing Notes:** Record the actual results after running `tests/test_validation.py`.
+
+## Week 5 - Workflow Decomposition
+
+During Week 5, I broke the main application features into smaller workflows. This will make the program easier to develop, test, and maintain.
+
+### 1. Add Product Workflow
+
+```text
+Ask the user for the product SKU, name, category, price, and quantity.
+Remove unnecessary spaces and convert the SKU to uppercase.
+Check that all required fields contain valid information.
+Check whether the SKU already exists.
+If the SKU already exists, reject the request.
+Otherwise, create the product and add it to the inventory.
+Display a confirmation message.
+```
+
+### 2. Restock Workflow
+
+```text
+Ask the user for a product SKU.
+Search for the product in the inventory.
+If the product does not exist, display an error.
+Ask how many units should be added.
+Check that the quantity is a positive whole number.
+If the quantity is valid, increase the inventory.
+Record the restock transaction.
+Display the updated quantity.
+```
+
+### 3. Record Sale Workflow
+
+```text
+Ask the user for the product SKU.
+Search for the product.
+If the product does not exist, reject the sale.
+Ask how many units the customer wants to purchase.
+Check that the quantity is positive.
+Check that enough inventory is available.
+If inventory is insufficient, reject the sale.
+Otherwise, calculate the subtotal.
+Decrease the product quantity.
+Save the sale in the sales history.
+Display the sales receipt.
+```
+
+### 4. Inventory Report Workflow
+
+```text
+Retrieve all products from the inventory.
+Display each product's SKU, name, category, price, and quantity.
+Compare each product's quantity to its low-stock threshold.
+Identify products that need restocking.
+Display the inventory information in a readable format.
+```
+
+### Implementation and Testing Order
+
+I plan to develop the application in the following order:
+
+1. Product lookup and product management.
+2. Restocking and inventory updates.
+3. Sales transactions and receipt calculations.
+4. Menu navigation and user input.
+5. Inventory and low-stock reports.
+6. Sales history and additional reporting.
+7. Data storage and loading.
+
+Each feature will be tested individually before being integrated into the larger application.
+
+### Menu Mock-up
+
+```text
+================================
+    INVENTORY AND SALES TRACKER
+================================
+
+1. Product Management
+2. Transactions
+3. Reports
+4. Save Data
+5. Load Data
+6. Quit
+
+Select an option:
+```
+
+The menu will allow users to access the main application features without needing to interact directly with the program's internal functions.
+
+### Week 6: Command-Line Interface
+
+**Objective:** Develop a repeating command-line menu that allows users to interact with the inventory and sales application.
+
+**Implementation:**
+
+Created `src/main.py` to serve as the application's main entry point. The program loads the sample product records from `data/products.json` and stores them in a dictionary organized by SKU.
+
+Implemented the following functions:
+
+- `display_menu()`: Displays the application's available menu options.
+- `add_product_prompt()`: Collects product information and adds a product using the existing validation logic.
+- `find_product()`: Searches for a product using its SKU.
+- `find_product_prompt()`: Displays the information for a selected product.
+- `restock_product()`: Increases inventory after validating the restock quantity.
+- `record_sale_prompt()`: Records a sale and displays the transaction subtotal.
+- `view_inventory()`: Displays the current inventory.
+- `main()`: Controls the repeating menu and handles user selections.
+
+**Testing:**
+
+Tested the application by finding an existing product, restocking inventory, recording a sale, viewing the updated inventory, and quitting the program. All tests completed successfully without application errors.
+
+The Ceramic Mug test began with 24 units, increased to 29 after a restock of 5 units, and decreased to 26 after a sale of 3 units. The sale subtotal was $25.50.
+
+**Current limitation:** Inventory changes are currently held in memory during program execution. Permanent saving and loading will be implemented in a future milestone.
+
+**Progress:** Week 6 completed successfully. The application now supports basic inventory and sales operations through a repeating command-line menu.
