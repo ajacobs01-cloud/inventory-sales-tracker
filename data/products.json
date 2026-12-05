@@ -1,0 +1,30 @@
+
+[
+    {
+        "sku": "MUG-001",
+        "name": "Ceramic Mug",
+        "category": "Kitchen",
+        "unit_price": 8.50,
+        "quantity": 24,
+        "low_stock_threshold": 5,
+        "active": true
+    },
+    {
+        "sku": "NOTE-002",
+        "name": "Lined Notebook",
+        "category": "Stationery",
+        "unit_price": 4.25,
+        "quantity": 40,
+        "low_stock_threshold": 8,
+        "active": true
+    },
+    {
+        "sku": "BAG-003",
+        "name": "Canvas Tote Bag",
+        "category": "Accessories",
+        "unit_price": 12.00,
+        "quantity": 3,
+        "low_stock_threshold": 5,
+        "active": true
+    }
+]
