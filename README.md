@@ -159,3 +159,31 @@ The Ceramic Mug test began with 24 units, increased to 29 after a restock of 5 u
 **Current limitation:** Inventory changes are currently held in memory during program execution. Permanent saving and loading will be implemented in a future milestone.
 
 **Progress:** Week 6 completed successfully. The application now supports basic inventory and sales operations through a repeating command-line menu.
+
+### Week 7: Search Improvements and User Experience
+
+**Objective:** Improve product searching and make inventory information easier to read.
+
+**Implementation:**
+
+Updated `src/main.py` with a new `search_products()` function that searches product names using partial, case-insensitive matching. The program uses `casefold()` to normalize search terms and product names before comparing them.
+
+Added `search_products_prompt()` to collect search terms from users and display matching products.
+
+Updated the command-line menu to include separate options for searching by SKU and searching by product name.
+
+Improved the inventory report by displaying product details in a more readable format, including prices with two decimal places and low-stock warnings when inventory reaches or falls below its threshold.
+
+**Testing:**
+
+Successfully tested:
+- Lowercase product-name searches.
+- Uppercase product-name searches.
+- Partial product-name searches.
+- Searches with no matching results.
+- Blank search input.
+- Inventory report formatting and low-stock warnings.
+
+All tests passed successfully.
+
+**Progress:** Week 7 completed successfully. Product searching and inventory display are now more user-friendly.
