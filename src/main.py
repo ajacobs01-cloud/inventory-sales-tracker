@@ -22,16 +22,16 @@ def load_products():
 
     return products
 
-
 def display_menu():
     """Display the application's main menu."""
     print("\n===== INVENTORY AND SALES TRACKER =====")
     print("1. Add Product")
-    print("2. Find Product")
-    print("3. Restock Product")
-    print("4. Record Sale")
-    print("5. View Inventory")
-    print("6. Quit")
+    print("2. Find Product by SKU")
+    print("3. Search Products by Name")
+    print("4. Restock Product")
+    print("5. Record Sale")
+    print("6. View Inventory")
+    print("7. Quit")
 
 
 def find_product(products, sku):
@@ -79,6 +79,47 @@ def find_product_prompt(products):
     print(f"Quantity: {product['quantity']}")
 
     return product
+
+
+def search_products(products, search_term):
+    """Find products whose names contain the search term."""
+    search_term = search_term.strip().casefold()
+
+    if not search_term:
+        return []
+
+    matches = []
+
+    for product in products.values():
+        product_name = product["name"].casefold()
+
+        if search_term in product_name:
+            matches.append(product)
+
+    return matches
+
+
+def search_products_prompt(products):
+    """Ask the user for a product name search."""
+    search_term = input("Enter all or part of a product name: ")
+
+    matches = search_products(products, search_term)
+
+    if not matches:
+        print("No matching products found.")
+        return []
+
+    print(f"\nFound {len(matches)} matching product(s):")
+
+    for product in matches:
+        print(
+            f"{product['sku']} | {product['name']} | "
+            f"{product['category']} | "
+            f"${product['unit_price']:.2f} | "
+            f"Quantity: {product['quantity']}"
+        )
+
+    return matches
 
 
 def restock_product(products):
@@ -132,14 +173,30 @@ def record_sale_prompt(products, sales):
 
 def view_inventory(products):
     """Display all products currently in inventory."""
-    print("\n===== CURRENT INVENTORY =====")
+    print("\n" + "=" * 75)
+    print("CURRENT INVENTORY")
+    print("=" * 75)
+
+    if not products:
+        print("No products currently in inventory.")
+        return
 
     for product in products.values():
+        low_stock_status = ""
+
+        if product["quantity"] <= product["low_stock_threshold"]:
+            low_stock_status = " [LOW STOCK]"
+
         print(
-            f"{product['sku']} | {product['name']} | "
-            f"${product['unit_price']:.2f} | "
+            f"SKU: {product['sku']} | "
+            f"Name: {product['name']} | "
+            f"Category: {product['category']} | "
+            f"Price: ${product['unit_price']:.2f} | "
             f"Quantity: {product['quantity']}"
+            f"{low_stock_status}"
         )
+
+    print("=" * 75)
 
 
 def main():
@@ -149,23 +206,25 @@ def main():
 
     while True:
         display_menu()
-        choice = input("Choose an option (1-6): ").strip()
+        choice = input("Choose an option (1-7): ").strip()
 
         if choice == "1":
             add_product_prompt(products)
         elif choice == "2":
             find_product_prompt(products)
         elif choice == "3":
-            restock_product(products)
+            search_products_prompt(products)
         elif choice == "4":
-            record_sale_prompt(products, sales)
+            restock_product(products)
         elif choice == "5":
-            view_inventory(products)
+            record_sale_prompt(products, sales)
         elif choice == "6":
+            view_inventory(products)
+        elif choice == "7":
             print("Thank you for using the Inventory and Sales Tracker!")
             break
         else:
-            print("Invalid choice. Please enter a number from 1 to 6.")
+            print("Invalid choice. Please enter a number from 1 to 7.")
 
 
 if __name__ == "__main__":
