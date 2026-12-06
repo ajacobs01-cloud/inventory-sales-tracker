@@ -187,3 +187,38 @@ Successfully tested:
 All tests passed successfully.
 
 **Progress:** Week 7 completed successfully. Product searching and inventory display are now more user-friendly.
+
+### Week 8: Reports and Product Management
+
+**Objective:** Expand the inventory application with product management features and additional reporting capabilities.
+
+**Implementation:**
+
+Updated `src/main.py` to support additional inventory and sales management functions.
+
+Implemented the following features:
+
+- **Product Updates:** Added `update_product_prompt()` to allow users to update an existing product's name, category, unit price, and low-stock threshold. Existing values are retained when the user presses Enter. New values are validated before changes are applied.
+- **Low-Stock Report:** Added `low_stock_report()` to identify products whose inventory quantities are at or below their configured low-stock thresholds.
+- **Sales History:** Added `sales_history_report()` to display completed sales in chronological order, including product information, quantities, subtotals, and total revenue.
+- **Menu Improvements:** Expanded the command-line menu to include options for viewing low-stock reports, viewing sales history, and updating products.
+
+The application continues to use a dictionary keyed by SKU to manage products and a list of dictionaries to maintain sales transactions.
+
+**Testing:**
+
+Successfully tested the application using five products and three sales transactions.
+
+Testing included:
+- Adding two new products.
+- Recording three sales transactions.
+- Confirming that sales subtotals were calculated correctly.
+- Verifying that the low-stock report identified products at or below their thresholds.
+- Confirming that sales history displayed transactions in chronological order.
+- Updating an existing product while retaining fields that were left unchanged.
+
+All tests completed successfully.
+
+**Current limitation:** Product updates, inventory changes, and sales transactions are currently stored in memory during execution. Permanent JSON storage will be implemented in a later milestone.
+
+**Progress:** Week 8 completed successfully. The application now includes expanded product management, inventory reporting, low-stock monitoring, and sales history reporting.
