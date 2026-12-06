@@ -2,31 +2,31 @@
 import json
 from pathlib import Path
 
+from models import Product
 from validation import (
-    add_product,
-    record_sale,
     validate_price,
     validate_quantity,
     validate_text
 )
 
 
-# Find the project folders regardless of the working directory.
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_FILE = PROJECT_ROOT / "data" / "products.json"
 
 
 def load_products():
-    """Load the sample products from the JSON file."""
+    """Load product records and create Product objects."""
     with open(DATA_FILE, "r", encoding="utf-8") as file:
         product_list = json.load(file)
 
     products = {}
 
-    for product in product_list:
-        products[product["sku"]] = product
+    for product_data in product_list:
+        product = Product(**product_data)
+        products[product.sku] = product
 
     return products
+
 
 def display_menu():
     """Display the application's main menu."""
@@ -44,27 +44,44 @@ def display_menu():
 
 
 def find_product(products, sku):
-    """Find and return a product by its SKU."""
+    """Find and return a product by SKU."""
     sku = sku.strip().upper()
     return products.get(sku)
 
 
+def search_products(products, search_term):
+    """Find products using partial, case-insensitive name matching."""
+    search_term = search_term.strip().casefold()
+
+    if not search_term:
+        return []
+
+    return [
+        product for product in products.values()
+        if search_term in product.name.casefold()
+    ]
+
+
 def add_product_prompt(products):
-    """Collect product information and add a new product."""
+    """Collect information and add a new Product object."""
     try:
-        sku = input("Enter SKU: ")
+        sku = validate_text(input("Enter SKU: "), "SKU").upper()
+
+        if sku in products:
+            raise ValueError("A product with that SKU already exists.")
+
         name = input("Enter product name: ")
         category = input("Enter category: ")
         price = float(input("Enter unit price: $"))
         quantity = int(input("Enter starting quantity: "))
         threshold = int(input("Enter low-stock threshold: "))
 
-        product = add_product(
-            products, sku, name, category,
-            price, quantity, threshold
+        product = Product(
+            sku, name, category, price, quantity, threshold
         )
 
-        print(f"Successfully added {product['name']}!")
+        products[product.sku] = product
+        print(f"Successfully added {product.name}!")
         return product
 
     except ValueError as error:
@@ -73,7 +90,7 @@ def add_product_prompt(products):
 
 
 def find_product_prompt(products):
-    """Ask for a SKU and display the matching product."""
+    """Find and display a product using its SKU."""
     sku = input("Enter the product SKU: ")
     product = find_product(products, sku)
 
@@ -81,37 +98,18 @@ def find_product_prompt(products):
         print("Product not found.")
         return None
 
-    print(f"\nProduct: {product['name']}")
-    print(f"SKU: {product['sku']}")
-    print(f"Category: {product['category']}")
-    print(f"Price: ${product['unit_price']:.2f}")
-    print(f"Quantity: {product['quantity']}")
+    print(f"\nProduct: {product.name}")
+    print(f"SKU: {product.sku}")
+    print(f"Category: {product.category}")
+    print(f"Price: ${product.unit_price:.2f}")
+    print(f"Quantity: {product.quantity}")
 
     return product
 
 
-def search_products(products, search_term):
-    """Find products whose names contain the search term."""
-    search_term = search_term.strip().casefold()
-
-    if not search_term:
-        return []
-
-    matches = []
-
-    for product in products.values():
-        product_name = product["name"].casefold()
-
-        if search_term in product_name:
-            matches.append(product)
-
-    return matches
-
-
 def search_products_prompt(products):
-    """Ask the user for a product name search."""
+    """Ask the user for a product-name search."""
     search_term = input("Enter all or part of a product name: ")
-
     matches = search_products(products, search_term)
 
     if not matches:
@@ -122,81 +120,16 @@ def search_products_prompt(products):
 
     for product in matches:
         print(
-            f"{product['sku']} | {product['name']} | "
-            f"{product['category']} | "
-            f"${product['unit_price']:.2f} | "
-            f"Quantity: {product['quantity']}"
+            f"{product.sku} | {product.name} | "
+            f"{product.category} | ${product.unit_price:.2f} | "
+            f"Quantity: {product.quantity}"
         )
 
     return matches
 
 
-def update_product_prompt(products):
-    """Allow the user to update existing product information."""
-    sku = input("Enter the SKU of the product to update: ")
-    product = find_product(products, sku)
-
-    if product is None:
-        print("Product not found.")
-        return None
-
-    print(f"\nUpdating: {product['name']}")
-    print("Press Enter without typing to keep the current value.")
-
-    new_name = input(
-        f"Product name [{product['name']}]: "
-    ).strip()
-
-    new_category = input(
-        f"Category [{product['category']}]: "
-    ).strip()
-
-    new_price = input(
-        f"Unit price [${product['unit_price']:.2f}]: "
-    ).strip()
-
-    new_threshold = input(
-        f"Low-stock threshold [{product['low_stock_threshold']}]: "
-    ).strip()
-
-
-    try:
-        updated_name = (
-            validate_text(new_name, "Name")
-            if new_name else product["name"]
-        )
-
-        updated_category = (
-            validate_text(new_category, "Category")
-            if new_category else product["category"]
-        )
-
-        updated_price = (
-            validate_price(float(new_price))
-            if new_price else product["unit_price"]
-        )
-
-        updated_threshold = (
-            validate_quantity(int(new_threshold), allow_zero=True)
-            if new_threshold else product["low_stock_threshold"]
-        )
-
-        product["name"] = updated_name
-        product["category"] = updated_category
-        product["unit_price"] = updated_price
-        product["low_stock_threshold"] = updated_threshold
-
-        print(f"Successfully updated {product['sku']}!")
-        return product
-
-    except ValueError as error:
-        print(f"Could not update product: {error}")
-        return None
-
-
-
 def restock_product(products):
-    """Increase a product's inventory quantity."""
+    """Restock a product using its own restock method."""
     sku = input("Enter the product SKU to restock: ")
     product = find_product(products, sku)
 
@@ -206,17 +139,12 @@ def restock_product(products):
 
     try:
         amount = int(input("Enter quantity to add: "))
-
-        if amount <= 0:
-            raise ValueError("Restock quantity must be greater than zero.")
-
-        product["quantity"] += amount
+        new_quantity = product.restock(amount)
 
         print(
-            f"Restocked {product['name']} by {amount}. "
-            f"New quantity: {product['quantity']}"
+            f"Restocked {product.name}. "
+            f"New quantity: {new_quantity}"
         )
-
         return product
 
     except ValueError as error:
@@ -225,12 +153,18 @@ def restock_product(products):
 
 
 def record_sale_prompt(products, sales):
-    """Collect sale information and record the transaction."""
+    """Record a sale using the Product object's sell method."""
     sku = input("Enter the product SKU: ")
+    product = find_product(products, sku)
+
+    if product is None:
+        print("Product not found.")
+        return None
 
     try:
         quantity = int(input("Enter quantity to sell: "))
-        sale = record_sale(products, sales, sku, quantity)
+        sale = product.sell(quantity)
+        sales.append(sale)
 
         print("\nSale completed!")
         print(f"Product: {sale['name']}")
@@ -245,7 +179,7 @@ def record_sale_prompt(products, sales):
 
 
 def view_inventory(products):
-    """Display all products currently in inventory."""
+    """Display all products in inventory."""
     print("\n" + "=" * 75)
     print("CURRENT INVENTORY")
     print("=" * 75)
@@ -255,32 +189,26 @@ def view_inventory(products):
         return
 
     for product in products.values():
-        low_stock_status = ""
-
-        if product["quantity"] <= product["low_stock_threshold"]:
-            low_stock_status = " [LOW STOCK]"
+        low_stock_status = " [LOW STOCK]" if product.is_low_stock() else ""
 
         print(
-            f"SKU: {product['sku']} | "
-            f"Name: {product['name']} | "
-            f"Category: {product['category']} | "
-            f"Price: ${product['unit_price']:.2f} | "
-            f"Quantity: {product['quantity']}"
-            f"{low_stock_status}"
+            f"SKU: {product.sku} | Name: {product.name} | "
+            f"Category: {product.category} | "
+            f"Price: ${product.unit_price:.2f} | "
+            f"Quantity: {product.quantity}{low_stock_status}"
         )
 
     print("=" * 75)
 
 
 def low_stock_report(products):
-    """Display products that have reached their low-stock threshold."""
+    """Display products at or below their low-stock thresholds."""
     print("\n===== LOW-STOCK REPORT =====")
 
-    low_stock_products = []
-
-    for product in products.values():
-        if product["quantity"] <= product["low_stock_threshold"]:
-            low_stock_products.append(product)
+    low_stock_products = [
+        product for product in products.values()
+        if product.is_low_stock()
+    ]
 
     if not low_stock_products:
         print("No products are currently low on stock.")
@@ -288,16 +216,16 @@ def low_stock_report(products):
 
     for product in low_stock_products:
         print(
-            f"{product['sku']} | {product['name']} | "
-            f"Quantity: {product['quantity']} | "
-            f"Threshold: {product['low_stock_threshold']}"
+            f"{product.sku} | {product.name} | "
+            f"Quantity: {product.quantity} | "
+            f"Threshold: {product.low_stock_threshold}"
         )
 
     return low_stock_products
 
 
 def sales_history_report(sales):
-    """Display all completed sales in chronological order."""
+    """Display sales in chronological order."""
     print("\n===== SALES HISTORY =====")
 
     if not sales:
@@ -308,21 +236,72 @@ def sales_history_report(sales):
 
     for number, sale in enumerate(sales, start=1):
         print(
-            f"Sale #{number} | "
-            f"{sale['sku']} | "
-            f"{sale['name']} | "
-            f"Quantity: {sale['quantity']} | "
+            f"Sale #{number} | {sale['sku']} | "
+            f"{sale['name']} | Quantity: {sale['quantity']} | "
             f"Subtotal: ${sale['subtotal']:.2f}"
         )
-
         total_revenue += sale["subtotal"]
 
     print("-" * 50)
     print(f"Total revenue: ${total_revenue:.2f}")
 
 
+def update_product_prompt(products):
+    """Update product details after validating all new values."""
+    sku = input("Enter the SKU of the product to update: ")
+    product = find_product(products, sku)
+
+    if product is None:
+        print("Product not found.")
+        return None
+
+    print(f"\nUpdating: {product.name}")
+    print("Press Enter to keep the current value.")
+
+    new_name = input(f"Product name [{product.name}]: ").strip()
+    new_category = input(
+        f"Category [{product.category}]: "
+    ).strip()
+    new_price = input(
+        f"Unit price [${product.unit_price:.2f}]: "
+    ).strip()
+    new_threshold = input(
+        f"Low-stock threshold [{product.low_stock_threshold}]: "
+    ).strip()
+
+    try:
+        updated_name = (
+            validate_text(new_name, "Name")
+            if new_name else product.name
+        )
+        updated_category = (
+            validate_text(new_category, "Category")
+            if new_category else product.category
+        )
+        updated_price = (
+            validate_price(float(new_price))
+            if new_price else product.unit_price
+        )
+        updated_threshold = (
+            validate_quantity(int(new_threshold), allow_zero=True)
+            if new_threshold else product.low_stock_threshold
+        )
+
+        product.name = updated_name
+        product.category = updated_category
+        product.unit_price = updated_price
+        product.low_stock_threshold = updated_threshold
+
+        print(f"Successfully updated {product.sku}!")
+        return product
+
+    except ValueError as error:
+        print(f"Could not update product: {error}")
+        return None
+
+
 def main():
-    """Run the repeating application menu."""
+    """Run the repeating inventory application menu."""
     products = load_products()
     sales = []
 
