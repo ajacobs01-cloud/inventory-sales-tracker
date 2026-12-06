@@ -2,7 +2,13 @@
 import json
 from pathlib import Path
 
-from validation import add_product, record_sale
+from validation import (
+    add_product,
+    record_sale,
+    validate_price,
+    validate_quantity,
+    validate_text
+)
 
 
 # Find the project folders regardless of the working directory.
@@ -31,7 +37,10 @@ def display_menu():
     print("4. Restock Product")
     print("5. Record Sale")
     print("6. View Inventory")
-    print("7. Quit")
+    print("7. View Low-Stock Report")
+    print("8. View Sales History")
+    print("9. Update Product")
+    print("10. Quit")
 
 
 def find_product(products, sku):
@@ -122,6 +131,70 @@ def search_products_prompt(products):
     return matches
 
 
+def update_product_prompt(products):
+    """Allow the user to update existing product information."""
+    sku = input("Enter the SKU of the product to update: ")
+    product = find_product(products, sku)
+
+    if product is None:
+        print("Product not found.")
+        return None
+
+    print(f"\nUpdating: {product['name']}")
+    print("Press Enter without typing to keep the current value.")
+
+    new_name = input(
+        f"Product name [{product['name']}]: "
+    ).strip()
+
+    new_category = input(
+        f"Category [{product['category']}]: "
+    ).strip()
+
+    new_price = input(
+        f"Unit price [${product['unit_price']:.2f}]: "
+    ).strip()
+
+    new_threshold = input(
+        f"Low-stock threshold [{product['low_stock_threshold']}]: "
+    ).strip()
+
+
+    try:
+        updated_name = (
+            validate_text(new_name, "Name")
+            if new_name else product["name"]
+        )
+
+        updated_category = (
+            validate_text(new_category, "Category")
+            if new_category else product["category"]
+        )
+
+        updated_price = (
+            validate_price(float(new_price))
+            if new_price else product["unit_price"]
+        )
+
+        updated_threshold = (
+            validate_quantity(int(new_threshold), allow_zero=True)
+            if new_threshold else product["low_stock_threshold"]
+        )
+
+        product["name"] = updated_name
+        product["category"] = updated_category
+        product["unit_price"] = updated_price
+        product["low_stock_threshold"] = updated_threshold
+
+        print(f"Successfully updated {product['sku']}!")
+        return product
+
+    except ValueError as error:
+        print(f"Could not update product: {error}")
+        return None
+
+
+
 def restock_product(products):
     """Increase a product's inventory quantity."""
     sku = input("Enter the product SKU to restock: ")
@@ -199,6 +272,55 @@ def view_inventory(products):
     print("=" * 75)
 
 
+def low_stock_report(products):
+    """Display products that have reached their low-stock threshold."""
+    print("\n===== LOW-STOCK REPORT =====")
+
+    low_stock_products = []
+
+    for product in products.values():
+        if product["quantity"] <= product["low_stock_threshold"]:
+            low_stock_products.append(product)
+
+    if not low_stock_products:
+        print("No products are currently low on stock.")
+        return low_stock_products
+
+    for product in low_stock_products:
+        print(
+            f"{product['sku']} | {product['name']} | "
+            f"Quantity: {product['quantity']} | "
+            f"Threshold: {product['low_stock_threshold']}"
+        )
+
+    return low_stock_products
+
+
+def sales_history_report(sales):
+    """Display all completed sales in chronological order."""
+    print("\n===== SALES HISTORY =====")
+
+    if not sales:
+        print("No sales transactions have been recorded.")
+        return
+
+    total_revenue = 0
+
+    for number, sale in enumerate(sales, start=1):
+        print(
+            f"Sale #{number} | "
+            f"{sale['sku']} | "
+            f"{sale['name']} | "
+            f"Quantity: {sale['quantity']} | "
+            f"Subtotal: ${sale['subtotal']:.2f}"
+        )
+
+        total_revenue += sale["subtotal"]
+
+    print("-" * 50)
+    print(f"Total revenue: ${total_revenue:.2f}")
+
+
 def main():
     """Run the repeating application menu."""
     products = load_products()
@@ -206,7 +328,7 @@ def main():
 
     while True:
         display_menu()
-        choice = input("Choose an option (1-7): ").strip()
+        choice = input("Choose an option (1-10): ").strip()
 
         if choice == "1":
             add_product_prompt(products)
@@ -221,10 +343,16 @@ def main():
         elif choice == "6":
             view_inventory(products)
         elif choice == "7":
+            low_stock_report(products)
+        elif choice == "8":
+            sales_history_report(sales)
+        elif choice == "9":
+            update_product_prompt(products)
+        elif choice == "10":
             print("Thank you for using the Inventory and Sales Tracker!")
             break
         else:
-            print("Invalid choice. Please enter a number from 1 to 7.")
+            print("Invalid choice. Please enter a number from 1 to 10.")
 
 
 if __name__ == "__main__":
