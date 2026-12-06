@@ -222,3 +222,45 @@ All tests completed successfully.
 **Current limitation:** Product updates, inventory changes, and sales transactions are currently stored in memory during execution. Permanent JSON storage will be implemented in a later milestone.
 
 **Progress:** Week 8 completed successfully. The application now includes expanded product management, inventory reporting, low-stock monitoring, and sales history reporting.
+
+### Week 9: Object-Oriented Programming and the Product Class
+
+**Objective:** Introduce object-oriented programming by creating a Product class that manages product information and inventory operations.
+
+**Implementation:**
+
+Created `src/models.py` containing a `Product` class. The class stores product attributes and manages inventory through its own methods.
+
+Implemented the following attributes:
+- SKU
+- Product name
+- Category
+- Unit price
+- Inventory quantity
+- Low-stock threshold
+- Active status
+
+Implemented the following methods:
+- `__init__()`: Initializes a product and validates its information.
+- `restock()`: Increases inventory while enforcing positive quantity requirements.
+- `sell()`: Validates a sale, checks available inventory, calculates the subtotal, and decreases inventory.
+- `is_low_stock()`: Determines whether inventory is at or below the low-stock threshold.
+- `to_dict()`: Converts a Product object into a dictionary for future JSON storage.
+
+Updated `src/main.py` to use Product objects instead of product dictionaries. The application now calls the Product class methods to perform restocking, sales, and low-stock checks.
+
+**Testing:**
+
+Created `tests/test_product.py` with eight automated tests covering:
+- Valid product creation.
+- Rejection of negative starting inventory.
+- Successful restocking.
+- Rejection of invalid restock quantities.
+- Successful sales.
+- Rejection of overselling without changing inventory.
+- Low-stock detection.
+- Rejection of zero-quantity sales.
+
+All eight Product tests passed. Existing validation tests also passed, and the application was manually tested to confirm that its menu and inventory operations continued to function correctly.
+
+**Progress:** Week 9 completed successfully. Product information and inventory business rules are now organized within a dedicated Product class, improving code organization and maintainability.
