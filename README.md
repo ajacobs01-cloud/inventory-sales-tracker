@@ -264,3 +264,29 @@ Created `tests/test_product.py` with eight automated tests covering:
 All eight Product tests passed. Existing validation tests also passed, and the application was manually tested to confirm that its menu and inventory operations continued to function correctly.
 
 **Progress:** Week 9 completed successfully. Product information and inventory business rules are now organized within a dedicated Product class, improving code organization and maintainability.
+
+#### Product Class UML Diagram
+
+The following diagram illustrates the structure of the Product class, including its attributes and methods.
+
+```text
++--------------------------------------+
+|                Product               |
++--------------------------------------+
+| - sku: str                            |
+| - name: str                           |
+| - category: str                       |
+| - unit_price: float                   |
+| - quantity: int                       |
+| - low_stock_threshold: int            |
+| - active: bool                        |
++--------------------------------------+
+| + __init__()                          |
+| + restock(amount): int                |
+| + sell(amount): dict                  |
+| + is_low_stock(): bool                |
+| + to_dict(): dict                     |
++--------------------------------------+
+```
+
+The Product class encapsulates product information and inventory operations. Its methods enforce business rules so that invalid restocking and sales operations are rejected before inventory is changed.
