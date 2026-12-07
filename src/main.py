@@ -152,30 +152,44 @@ def restock_product(products):
         return None
 
 
-def record_sale_prompt(products, sales):
-    """Record a sale using the Product object's sell method."""
-    sku = input("Enter the product SKU: ")
-    product = find_product(products, sku)
+def complete_sale(products, sales, sku, quantity):
+    """Complete a sale and record it only if it succeeds."""
+    sku = sku.strip().upper()
 
-    if product is None:
-        print("Product not found.")
-        return None
+    if sku not in products:
+        raise KeyError(f"Product with SKU '{sku}' was not found.")
+
+    product = products[sku]
+
+    # Product.sell() validates the quantity and checks available stock.
+    # If it raises an error, the sales list is never changed.
+    sale = product.sell(quantity)
+
+    # Only successful sales are added to the sales history.
+    sales.append(sale)
+
+    return sale
+
+
+def record_sale_prompt(products, sales):
+    sku = input("Enter product SKU: ")
 
     try:
         quantity = int(input("Enter quantity to sell: "))
-        sale = product.sell(quantity)
-        sales.append(sale)
 
-        print("\nSale completed!")
+        sale = complete_sale(products, sales, sku, quantity)
+
+        print("\nSale completed successfully!")
         print(f"Product: {sale['name']}")
-        print(f"Quantity sold: {sale['quantity']}")
+        print(f"Quantity: {sale['quantity']}")
+        print(f"Unit price: ${sale['unit_price']:.2f}")
         print(f"Subtotal: ${sale['subtotal']:.2f}")
-
-        return sale
 
     except ValueError as error:
         print(f"Sale could not be completed: {error}")
-        return None
+
+    except KeyError as error:
+        print(f"Sale could not be completed: {error}")
 
 
 def view_inventory(products):
