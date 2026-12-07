@@ -290,3 +290,44 @@ The following diagram illustrates the structure of the Product class, including 
 ```
 
 The Product class encapsulates product information and inventory operations. Its methods enforce business rules so that invalid restocking and sales operations are rejected before inventory is changed.
+
+### Week 10: Exception Handling and Automated Testing
+
+**Objective:** Improve application reliability through specific exception handling and expanded automated testing.
+
+**Exception Handling Improvements**
+
+- Added specific exception handling to the sales workflow.
+- Used `ValueError` to handle invalid quantities and insufficient inventory.
+- Used `KeyError` to handle product SKUs that do not exist.
+- Avoided bare exception handling so unexpected errors are not hidden.
+- Added a `complete_sale()` function to separate the sales process from user prompts.
+- Ensured a transaction is added to sales history only after the product successfully processes the sale.
+
+**Automated Testing**
+
+Created `tests/test_inventory_workflow.py` to test the complete sales workflow.
+
+The tests verify:
+- Successful sales update inventory and sales history.
+- Overselling is rejected without changing inventory.
+- Failed sales do not appear in sales history.
+- Zero-quantity sales are rejected.
+- Missing product SKUs are handled correctly.
+- Lowercase SKUs are normalized and accepted.
+
+Existing Week 9 Product class tests were retained.
+
+**Testing Results**
+
+Ran the automated test suite using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+All tests passed successfully. Manual testing also confirmed that successful sales work correctly and invalid sales do not crash the application or incorrectly change inventory or sales history.
+
+**Week 10 Completion**
+
+The application now has improved exception handling and stronger safeguards against invalid transactions. Automated tests verify that failed operations do not leave inventory or sales records in an inconsistent state.
