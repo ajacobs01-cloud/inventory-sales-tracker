@@ -9,7 +9,7 @@ sys.path.insert(
 )
 
 from models import Product
-from main import complete_sale
+from inventory import complete_sale
 
 
 class TestInventoryWorkflow(unittest.TestCase):
