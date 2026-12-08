@@ -331,3 +331,43 @@ All tests passed successfully. Manual testing also confirmed that successful sal
 **Week 10 Completion**
 
 The application now has improved exception handling and stronger safeguards against invalid transactions. Automated tests verify that failed operations do not leave inventory or sales records in an inconsistent state.
+
+### Week 11: Modular Programming and Integration
+
+**Objective:** Organize the Inventory and Sales Tracker into separate Python modules to improve code organization, readability, and maintainability.
+
+**Module Organization**
+
+The application was divided into the following modules:
+
+- **models.py:** Contains the Product class, including product information, inventory methods, validation, and dictionary conversion.
+- **inventory.py:** Handles product operations, including adding products, finding products, searching by name, restocking, recording sales, and updating product information.
+- **reports.py:** Generates inventory reports, low-stock reports, and sales history reports.
+- **storage.py:** Handles loading product information from JSON files and provides a function for saving product data.
+- **main.py:** Serves as the main application entry point. It displays the menu, collects user input, and connects the other modules.
+- **validation.py:** Contains reusable validation functions for product information, prices, and quantities.
+
+**Integration Improvements**
+
+- Reorganized the application by moving functions into their appropriate modules.
+- Updated imports so modules can communicate with one another.
+- Kept user prompts and menu navigation in `main.py`.
+- Moved product operations into `inventory.py`.
+- Moved reporting functions into `reports.py`.
+- Moved JSON loading and saving functionality into `storage.py`.
+- Updated the inventory workflow test to import `complete_sale()` from `inventory.py` instead of `main.py`.
+- Preserved existing product functionality and automated tests.
+
+**Testing Results**
+
+Ran the automated test suite using:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The application was also manually tested to verify that product management, searching, restocking, sales, inventory reports, low-stock reports, and sales history continued working after the modular reorganization.
+
+**Week 11 Completion**
+
+The application is now organized into separate modules with clearly defined responsibilities. This structure makes future improvements easier and prepares the project for more reliable data persistence in Week 12.
