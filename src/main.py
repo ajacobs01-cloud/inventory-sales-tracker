@@ -13,7 +13,17 @@ from reports import (
     sales_history_report
 )
 
-from storage import load_products
+from storage import load_products, save_products
+
+
+def save_products_safely(products):
+    """Save products and report file errors without crashing."""
+    try:
+        save_products(products)
+        print("Product data saved successfully.")
+
+    except OSError as error:
+        print(f"Could not save product data: {error}")
 
 
 def display_menu():
@@ -52,6 +62,7 @@ def add_product_prompt(products):
         )
 
         print(f"Successfully added {product.name}!")
+        save_products_safely(products)
 
     except ValueError as error:
         print(f"Could not add product: {error}")
@@ -101,6 +112,7 @@ def restock_product_prompt(products):
         new_quantity = restock_product(products, sku, amount)
 
         print(f"Restock successful. New quantity: {new_quantity}")
+        save_products_safely(products)
 
     except ValueError as error:
         print(f"Could not restock product: {error}")
@@ -123,6 +135,7 @@ def record_sale_prompt(products, sales):
         print(f"Quantity: {sale['quantity']}")
         print(f"Unit price: ${sale['unit_price']:.2f}")
         print(f"Subtotal: ${sale['subtotal']:.2f}")
+        save_products_safely(products)
 
     except ValueError as error:
         print(f"Sale could not be completed: {error}")
@@ -173,6 +186,7 @@ def update_product_prompt(products):
         )
 
         print(f"Successfully updated {updated_product.sku}!")
+        save_products_safely(products)
 
     except ValueError as error:
         print(f"Could not update product: {error}")
@@ -218,6 +232,7 @@ def main():
             update_product_prompt(products)
 
         elif choice == "10":
+            save_products_safely(products)
             print("Thank you for using the Inventory and Sales Tracker!")
             break
 
