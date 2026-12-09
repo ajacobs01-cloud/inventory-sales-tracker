@@ -416,3 +416,27 @@ The application is now organized into separate modules with clearly defined resp
 - Verified that transaction IDs, quantities, subtotals, and timestamps display correctly.
 
 **Result:** The application now uses inheritance and polymorphism to represent, track, and report sales and restocking transactions.
+
+### Week 14 – Recursion and Reliability Testing
+
+**Goal:** Introduce recursion and improve the application's ability to handle invalid inputs and unexpected data.
+
+**Work Completed:**
+- Created `recursion.py` with a recursive helper function to calculate total inventory quantities.
+- Implemented a base case for an empty product list.
+- Implemented a recursive case that adds the current product quantity to the remaining products.
+- Created automated tests for multiple products, empty lists, single products, and products with zero inventory.
+- Added reliability tests for negative and zero restock quantities.
+- Added reliability tests for negative and zero sale quantities.
+- Tested invalid product updates to ensure failed updates do not partially modify product information.
+- Verified that rejected transactions do not change inventory or transaction history.
+- Retained JSON storage tests for missing files, malformed JSON, and invalid product records.
+
+**Testing Notes:**
+- All automated tests passed.
+- Verified recursive inventory calculations.
+- Confirmed invalid transactions are rejected.
+- Confirmed unsuccessful product updates leave existing information unchanged.
+- Confirmed invalid JSON data does not replace existing in-memory inventory.
+
+**Result:** The application now includes a recursive inventory calculation and stronger validation to protect inventory data from invalid operations.
