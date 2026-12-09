@@ -1,3 +1,5 @@
+from uuid import uuid4
+from transactions import Sale, Restock
 
 from models import Product
 from validation import (
@@ -49,27 +51,47 @@ def add_product(
     return product
 
 
-def restock_product(products, sku, amount):
-    """Find a product and increase its inventory."""
+def restock_product(products, sku, amount, transactions=None):
     product = find_product(products, sku)
 
     if product is None:
         raise KeyError(f"Product with SKU '{sku}' was not found.")
 
-    return product.restock(amount)
+    product.restock(amount)
+
+    transaction = Restock(
+        str(uuid4()),
+        product.sku,
+        product.name,
+        amount,
+        product.unit_price
+    )
+
+    if transactions is not None:
+        transactions.append(transaction)
+
+    return transaction
 
 
-def complete_sale(products, sales, sku, quantity):
-    """Complete a sale and record it only if it succeeds."""
+def complete_sale(products, transactions, sku, quantity):
     product = find_product(products, sku)
 
     if product is None:
         raise KeyError(f"Product with SKU '{sku}' was not found.")
 
-    sale = product.sell(quantity)
-    sales.append(sale)
+    sale_details = product.sell(quantity)
 
-    return sale
+    transaction = Sale(
+        str(uuid4()),
+        product.sku,
+        product.name,
+        sale_details["quantity"],
+        product.unit_price
+    )
+
+    transactions.append(transaction)
+
+    return transaction
 
 
 def update_product(

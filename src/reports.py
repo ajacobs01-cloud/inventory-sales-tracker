@@ -47,24 +47,20 @@ def low_stock_report(products):
     return low_stock_products
 
 
-def sales_history_report(sales):
-    """Display sales in chronological order."""
-    print("\n===== SALES HISTORY =====")
 
-    if not sales:
-        print("No sales transactions have been recorded.")
+def sales_history_report(transactions):
+    print("\nTransaction History")
+
+    if not transactions:
+        print("No transactions recorded.")
         return
 
-    total_revenue = 0
-
-    for number, sale in enumerate(sales, start=1):
-        print(
-            f"Sale #{number} | {sale['sku']} | "
-            f"{sale['name']} | Quantity: {sale['quantity']} | "
-            f"Subtotal: ${sale['subtotal']:.2f}"
-        )
-
-        total_revenue += sale["subtotal"]
-
-    print("-" * 50)
-    print(f"Total revenue: ${total_revenue:.2f}")
+    for transaction in transactions:
+        print(f"\nTransaction ID: {transaction.transaction_id}")
+        print(f"Type: {transaction.transaction_type()}")
+        print(f"Product: {transaction.product_name}")
+        print(f"SKU: {transaction.sku}")
+        print(f"Quantity: {transaction.quantity}")
+        print(f"Unit price: ${transaction.unit_price:.2f}")
+        print(f"Subtotal: ${transaction.subtotal:.2f}")
+        print(f"Timestamp: {transaction.timestamp}")

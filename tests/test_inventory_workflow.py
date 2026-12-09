@@ -28,13 +28,23 @@ class TestInventoryWorkflow(unittest.TestCase):
         self.sales = []
 
     def test_successful_sale_updates_inventory(self):
-        sale = complete_sale(
-            self.products, self.sales, "MUG-001", 2
+        transactions = []
+
+        transaction = complete_sale(
+            self.products, transactions, "MUG-001", 2
         )
 
-        self.assertEqual(self.products["MUG-001"].quantity, 8)
-        self.assertEqual(len(self.sales), 1)
-        self.assertEqual(sale["subtotal"], 17.00)
+        self.assertEqual(transaction.subtotal, 17.00)
+        self.assertEqual(transaction.quantity, 2)
+        self.assertEqual(transaction.sku, "MUG-001")
+        self.assertEqual(transaction.transaction_type(), "Sale")
+
+        self.assertEqual(
+            self.products["MUG-001"].quantity,
+            8
+        )
+
+        self.assertEqual(len(transactions), 1)
 
     def test_oversell_does_not_change_inventory(self):
         with self.assertRaises(ValueError):

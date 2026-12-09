@@ -4,7 +4,7 @@
         "name": "Ceramic Mug",
         "category": "Kitchen",
         "unit_price": 8.5,
-        "quantity": 25,
+        "quantity": 24,
         "low_stock_threshold": 5,
         "active": true
     },

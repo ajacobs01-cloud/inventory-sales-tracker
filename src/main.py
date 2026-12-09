@@ -103,16 +103,20 @@ def search_products_prompt(products):
         )
 
 
-def restock_product_prompt(products):
+def restock_product_prompt(products,transactions):
     """Collect information and restock a product."""
     sku = input("Enter the product SKU to restock: ")
 
     try:
         amount = int(input("Enter quantity to add: "))
-        new_quantity = restock_product(products, sku, amount)
+        transaction = restock_product(
+            products, sku, amount, transactions
+        )
 
-        print(f"Restock successful. New quantity: {new_quantity}")
-        save_products_safely(products)
+        print("Restock successful!")
+        print(f"Quantity added: {transaction.quantity}")
+        print(f"New inventory quantity: {products[sku.upper()].quantity}")
+        print(f"Transaction ID: {transaction.transaction_id}")
 
     except ValueError as error:
         print(f"Could not restock product: {error}")
@@ -121,21 +125,27 @@ def restock_product_prompt(products):
         print(f"Could not restock product: {error}")
 
 
-def record_sale_prompt(products, sales):
+def record_sale_prompt(products, transactions):
     """Collect information and process a sale."""
     sku = input("Enter product SKU: ")
 
     try:
         quantity = int(input("Enter quantity to sell: "))
 
-        sale = complete_sale(products, sales, sku, quantity)
+        transaction = complete_sale(
+            products, transactions, sku, quantity
+        )
 
-        print("\nSale completed successfully!")
-        print(f"Product: {sale['name']}")
-        print(f"Quantity: {sale['quantity']}")
-        print(f"Unit price: ${sale['unit_price']:.2f}")
-        print(f"Subtotal: ${sale['subtotal']:.2f}")
-        save_products_safely(products)
+        print("\nSale successful!")
+        print(f"Transaction ID: {transaction.transaction_id}")
+        print(f"Product: {transaction.product_name}")
+        print(f"SKU: {transaction.sku}")
+        print(f"Quantity sold: {transaction.quantity}")
+        print(f"Unit price: ${transaction.unit_price:.2f}")
+        print(f"Subtotal: ${transaction.subtotal:.2f}")
+        print(f"Timestamp: {transaction.timestamp}")
+        print(f"Remaining inventory: {products[transaction.sku].quantity}")
+
 
     except ValueError as error:
         print(f"Sale could not be completed: {error}")
@@ -198,7 +208,7 @@ def update_product_prompt(products):
 def main():
     """Run the repeating inventory application menu."""
     products = load_products()
-    sales = []
+    transactions = []
 
     while True:
         display_menu()
@@ -214,10 +224,10 @@ def main():
             search_products_prompt(products)
 
         elif choice == "4":
-            restock_product_prompt(products)
+            restock_product_prompt(products, transactions)
 
         elif choice == "5":
-            record_sale_prompt(products, sales)
+            record_sale_prompt(products, transactions)
 
         elif choice == "6":
             view_inventory(products)
@@ -226,7 +236,7 @@ def main():
             low_stock_report(products)
 
         elif choice == "8":
-            sales_history_report(sales)
+            sales_history_report(transactions)
 
         elif choice == "9":
             update_product_prompt(products)
