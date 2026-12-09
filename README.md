@@ -416,3 +416,47 @@ The application is now organized into separate modules with clearly defined resp
 - Verified that transaction IDs, quantities, subtotals, and timestamps display correctly.
 
 **Result:** The application now uses inheritance and polymorphism to represent, track, and report sales and restocking transactions.
+
+### Week 14 – Recursion and Reliability Testing
+
+**Goal:** Introduce recursion and improve the application's ability to handle invalid inputs and unexpected data.
+
+**Work Completed:**
+- Created `recursion.py` with a recursive helper function to calculate total inventory quantities.
+- Implemented a base case for an empty product list.
+- Implemented a recursive case that adds the current product quantity to the remaining products.
+- Created automated tests for multiple products, empty lists, single products, and products with zero inventory.
+- Added reliability tests for negative and zero restock quantities.
+- Added reliability tests for negative and zero sale quantities.
+- Tested invalid product updates to ensure failed updates do not partially modify product information.
+- Verified that rejected transactions do not change inventory or transaction history.
+- Retained JSON storage tests for missing files, malformed JSON, and invalid product records.
+
+**Testing Notes:**
+- All automated tests passed.
+- Verified recursive inventory calculations.
+- Confirmed invalid transactions are rejected.
+- Confirmed unsuccessful product updates leave existing information unchanged.
+- Confirmed invalid JSON data does not replace existing in-memory inventory.
+
+**Result:** The application now includes a recursive inventory calculation and stronger validation to protect inventory data from invalid operations.
+
+### Week 15 – Final Reports and Project Preparation
+
+This week focused on improving the application's reporting capabilities and preparing the project for final submission.
+
+**Completed work:**
+- Added a Sales Summary Report to provide an overview of sales performance.
+- Calculated total revenue and total units sold using recorded sale transactions.
+- Added sales breakdowns by individual product and product category.
+- Added a best-selling product section based on the number of units sold.
+- Included alphabetical SKU ordering to resolve ties between best-selling products.
+- Updated the main menu to include the Sales Summary Report as option 10 while keeping Quit as option 11.
+- Created automated tests to verify revenue calculations, units sold, best-selling products, and the handling of restock transactions.
+- Performed manual testing to confirm that the reports and application functions work as expected.
+
+**Testing:**
+The automated test suite passed. Manual testing also confirmed that the Sales Summary Report displays the correct information and that inventory changes are saved correctly.
+
+**Project status:**
+The application's primary inventory, sales, transaction, storage, and reporting features are implemented. Final documentation and project preparation remain.
