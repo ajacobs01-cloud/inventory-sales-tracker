@@ -440,3 +440,23 @@ The application is now organized into separate modules with clearly defined resp
 - Confirmed invalid JSON data does not replace existing in-memory inventory.
 
 **Result:** The application now includes a recursive inventory calculation and stronger validation to protect inventory data from invalid operations.
+
+### Week 15 – Final Reports and Project Preparation
+
+This week focused on improving the application's reporting capabilities and preparing the project for final submission.
+
+**Completed work:**
+- Added a Sales Summary Report to provide an overview of sales performance.
+- Calculated total revenue and total units sold using recorded sale transactions.
+- Added sales breakdowns by individual product and product category.
+- Added a best-selling product section based on the number of units sold.
+- Included alphabetical SKU ordering to resolve ties between best-selling products.
+- Updated the main menu to include the Sales Summary Report as option 10 while keeping Quit as option 11.
+- Created automated tests to verify revenue calculations, units sold, best-selling products, and the handling of restock transactions.
+- Performed manual testing to confirm that the reports and application functions work as expected.
+
+**Testing:**
+The automated test suite passed. Manual testing also confirmed that the Sales Summary Report displays the correct information and that inventory changes are saved correctly.
+
+**Project status:**
+The application's primary inventory, sales, transaction, storage, and reporting features are implemented. Final documentation and project preparation remain.
