@@ -10,7 +10,8 @@ from inventory import (
 from reports import (
     view_inventory,
     low_stock_report,
-    sales_history_report
+    sales_history_report,
+    sales_summary_report
 )
 
 from storage import load_products, save_products
@@ -38,8 +39,8 @@ def display_menu():
     print("7. View Low-Stock Report")
     print("8. View Sales History")
     print("9. Update Product")
-    print("10. Quit")
-
+    print("10. Sales Summary Report")
+    print("11. Quit")
 
 def add_product_prompt(products):
     """Collect information and add a new product."""
@@ -242,6 +243,9 @@ def main():
             update_product_prompt(products)
 
         elif choice == "10":
+            sales_summary_report(products, transactions)
+
+        elif choice == "11":
             save_products_safely(products)
             print("Thank you for using the Inventory and Sales Tracker!")
             break

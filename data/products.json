@@ -1,7 +1,7 @@
 [
     {
         "sku": "MUG-001",
-        "name": "Ceramic Mug",
+        "name": "Updated Mug Name",
         "category": "Kitchen",
         "unit_price": 8.5,
         "quantity": 24,
@@ -24,6 +24,15 @@
         "unit_price": 12.0,
         "quantity": 3,
         "low_stock_threshold": 5,
+        "active": true
+    },
+    {
+        "sku": "YAMS-004",
+        "name": "Sweet Potato Yams",
+        "category": "Food",
+        "unit_price": 1.25,
+        "quantity": 50,
+        "low_stock_threshold": 10,
         "active": true
     }
 ]
