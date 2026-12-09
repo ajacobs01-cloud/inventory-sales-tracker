@@ -371,3 +371,48 @@ The application was also manually tested to verify that product management, sear
 **Week 11 Completion**
 
 The application is now organized into separate modules with clearly defined responsibilities. This structure makes future improvements easier and prepares the project for more reliable data persistence in Week 12.
+
+### Week 12 – JSON Data Persistence
+
+**Goal:** Add JSON file storage so product information and inventory quantities remain available after the program closes.
+
+**Work Completed:**
+- Updated `storage.py` to load product information from `data/products.json`.
+- Added safe handling for missing data files so the application can start with an empty inventory.
+- Added validation when loading JSON data to prevent invalid product records from being loaded.
+- Added error handling for malformed JSON and invalid product data.
+- Updated the application to save product information after successful additions, restocking, sales, and product updates.
+- Added a save operation when the user exits the application.
+- Used a temporary file when saving to help protect the existing data file from incomplete writes.
+- Created automated tests for saving, reloading, missing files, and malformed or invalid JSON data.
+
+**Testing Notes:**
+- All automated tests passed.
+- Verified that inventory changes were saved to `products.json`.
+- Restarted the application and confirmed that previously saved inventory quantities were still present.
+- Confirmed that missing or invalid JSON data does not overwrite an existing in-memory inventory.
+
+**Result:** Product information and inventory quantities now persist between application sessions through JSON storage.
+
+### Week 13 – Transaction Inheritance and Polymorphism
+
+**Goal:** Introduce object-oriented transaction tracking using inheritance and polymorphism.
+
+**Work Completed:**
+- Created a base `Transaction` class containing shared transaction information.
+- Created `Sale` and `Restock` subclasses that inherit from `Transaction`.
+- Added automatically generated transaction IDs and timestamps.
+- Implemented method overriding to identify different transaction types.
+- Updated `inventory.py` to create transaction objects when products are sold or restocked.
+- Updated `main.py` to maintain a shared transaction history.
+- Updated `reports.py` to display transaction objects and their information.
+- Updated the sale and restock prompts to display transaction details and receipts.
+
+**Testing Notes:**
+- Automated tests passed after integrating the transaction classes.
+- Verified that successful sales decrease inventory.
+- Verified that successful restocking increases inventory.
+- Confirmed that both transaction types appear in transaction history.
+- Verified that transaction IDs, quantities, subtotals, and timestamps display correctly.
+
+**Result:** The application now uses inheritance and polymorphism to represent, track, and report sales and restocking transactions.
